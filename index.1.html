@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SHIELDLY | Cyber Incident Response</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-symbol">⬡</div>
+        <h1>SHIELDLY</h1>
+        <p>DETECT. DEFEND. RECOVER.</p>
+      </div>
+
+      <h2>Welcome to SHIELDLY</h2>
+      <p class="muted">Your personal cyber incident response companion. Enter your details to continue.</p>
+
+      <form id="loginForm">
+        <label>Your name
+          <input id="loginName" type="text" maxlength="40" placeholder="Enter your name" required>
+        </label>
+        <label>Your age
+          <input id="loginAge" type="number" min="1" max="120" placeholder="Enter your age" required>
+        </label>
+        <button class="primary-button full-button" type="submit">Continue to Dashboard →</button>
+      </form>
+
+      <p class="login-footnote">Demo access · No password required</p>
+    </div>
+  </div>
+
+  <!-- PROFILE POPUP -->
+  <div class="modal-overlay" id="profileModal">
+    <div class="modal profile-modal">
+      <button class="modal-close" id="closeProfile">×</button>
+      <div class="profile-avatar large-avatar" id="profileAvatar">U</div>
+      <h2 id="profileModalName">User</h2>
+      <p class="eyebrow">SHIELDLY USER PROFILE</p>
+      <div class="profile-detail"><span>Name</span><strong id="profileFullName">User</strong></div>
+      <div class="profile-detail"><span>Age</span><strong id="profileUserAge">--</strong></div>
+      <div class="profile-detail"><span>Account</span><strong>Personal account</strong></div>
+      <button class="danger-button full-button" id="logoutButton">↪ Log out</button>
+    </div>
+  </div>
+
+  <!-- APPLICATION -->
+  <div class="app hidden" id="app">
+
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-symbol small-symbol">⬡</div>
+        <div><h2>SHIELDLY</h2><span>CYBER DEFENCE</span></div>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-link active" data-page="overview">◫ <span>Overview</span></button>
+        <button class="nav-link" data-page="report">＋ <span>Report Incident</span></button>
+        <button class="nav-link" data-page="analysis">◉ <span>Threat Analysis</span></button>
+        <button class="nav-link" data-page="timeline">◷ <span>Incident Timeline</span></button>
+        <button class="nav-link" data-page="notes">▤ <span>Notes & Evidence</span></button>
+      </nav>
+
+      <div class="nav-label">SECURITY CENTRE</div>
+      <nav>
+        <button class="nav-link" data-page="linkchecker">⌕ <span>Link Checker</span></button>
+        <button class="nav-link" data-page="quiz">◇ <span>Phishing Quiz</span></button>
+        <button class="nav-link" data-page="contacts">♧ <span>Trusted Contacts</span></button>
+        <button class="nav-link" data-page="settings">⚙ <span>Settings</span></button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="protection-card">
+          <div class="protection-icon">🛡</div>
+          <strong>Stay protected</strong>
+          <p>Small security habits make a big difference.</p>
+          <button class="small-button" data-page="quiz">Test your knowledge →</button>
+        </div>
+
+        <button class="user-profile" id="sidebarProfile">
+          <div class="avatar" id="sidebarAvatar">U</div>
+          <div class="user-profile-text">
+            <strong id="sidebarName">User</strong>
+            <span>View profile</span>
+          </div>
+          <span class="profile-arrow">⌄</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">SECURITY OPERATIONS CENTRE</div>
+          <h1 id="pageTitle">Overview</h1>
+        </div>
+        <div class="top-actions">
+          <span class="system-status"><i></i> System online</span>
+          <button class="icon-button" id="themeToggle" title="Toggle theme">☼</button>
+          <button class="top-avatar" id="topAvatar" title="Open profile">U</button>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- OVERVIEW -->
+        <section class="page active" id="overview">
+          <div class="welcome-banner">
+            <div>
+              <span class="eyebrow">YOUR DIGITAL SAFETY STARTS HERE</span>
+              <h2>Welcome back, <span id="welcomeName">User</span>.</h2>
+              <p>Your personal cyber incident response companion.</p>
+              <button class="primary-button" data-page="report">＋ Report an incident</button>
+            </div>
+            <div class="welcome-shield">⬡</div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-top"><span>Security health</span><span class="stat-icon blue">✧</span></div>
+              <div class="stat-number"><span id="healthScore">82</span><small>/100</small></div>
+              <div class="progress"><div id="healthBar" style="width:82%"></div></div>
+              <p class="muted">Illustrative safety score</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span>Active incidents</span><span class="stat-icon orange">◉</span></div>
+              <div class="stat-number" id="activeCount">0</div>
+              <p class="muted">Incidents requiring attention</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span>Resolved incidents</span><span class="stat-icon green">✓</span></div>
+              <div class="stat-number" id="resolvedCount">0</div>
+              <p class="muted">Successfully resolved</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-top"><span>Safety streak</span><span class="stat-icon purple">⚡</span></div>
+              <div class="stat-number">3 <small>days</small></div>
+              <p class="muted">Demo achievement</p>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><h3>Security overview</h3><p>Monitor your current security activity.</p></div>
+            <span class="live-label">● DASHBOARD</span>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="panel risk-panel">
+              <div class="panel-heading">
+                <div><h3>Latest incident risk</h3><p>Based on your latest report</p></div>
+                <span class="pill" id="riskLabel">No incidents</span>
+              </div>
+              <div class="risk-circle" id="riskCircle">
+                <div><strong id="riskNumber">--</strong><span>RISK SCORE</span></div>
+              </div>
+              <div class="risk-scale"><span>Low</span><span>Moderate</span><span>High</span><span>Critical</span></div>
+              <p class="muted center" id="riskDescription">Report an incident to see its assessment.</p>
+            </div>
+
+            <div class="panel">
+              <div class="panel-heading"><div><h3>Quick actions</h3><p>What would you like to do?</p></div></div>
+              <div class="quick-actions">
+                <button data-page="report"><span class="quick-icon blue">＋</span><span><strong>Report an incident</strong><small>Document a cyber incident</small></span><b>→</b></button>
+                <button data-page="linkchecker"><span class="quick-icon purple">⌕</span><span><strong>Check a suspicious link</strong><small>Look for warning signs</small></span><b>→</b></button>
+                <button data-page="quiz"><span class="quick-icon green">◇</span><span><strong>Take security quiz</strong><small>Improve your awareness</small></span><b>→</b></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div><h3>Recent incidents</h3><p>Your latest reported security events</p></div>
+              <button class="text-button" data-page="timeline">View timeline →</button>
+            </div>
+            <div id="recentIncidents" class="empty-state">No incidents reported yet.</div>
+          </div>
+        </section>
+
+        <!-- REPORT -->
+        <section class="page" id="report">
+          <div class="page-intro">
+            <span class="eyebrow">INCIDENT MANAGEMENT</span>
+            <h2>Report a security incident</h2>
+            <p>Describe what happened. SHIELDLY will help you understand the situation and decide what to do next.</p>
+          </div>
+          <div class="panel form-panel">
+            <form id="incidentForm">
+              <div class="form-section-title"><span>01</span><div><h3>Incident details</h3><p>Provide the information you know.</p></div></div>
+              <div class="form-grid">
+                <label>Incident title<input id="incidentTitle" required maxlength="100" placeholder="e.g. Suspicious banking message"></label>
+                <label>Incident category
+                  <select id="incidentCategory" required>
+                    <option value="">Select category</option>
+                    <option>Phishing / Email Scam</option>
+                    <option>Account Compromise</option>
+                    <option>Suspicious Link</option>
+                    <option>Financial Fraud</option>
+                    <option>Malware</option>
+                    <option>Ransomware</option>
+                    <option>Identity Theft</option>
+                    <option>Cyberbullying / Harassment</option>
+                    <option>Data Breach</option>
+                    <option>Unauthorised Access</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label>Severity
+                  <select id="incidentSeverity">
+                    <option>Medium</option><option>Low</option><option>High</option><option>Critical</option>
+                  </select>
+                </label>
+                <label>Date and time<input id="incidentDate" type="datetime-local" required></label>
+              </div>
+              <label class="full-label">Incident description
+                <textarea id="incidentDescription" required rows="5" placeholder="Explain what happened in your own words..."></textarea>
+                <small>Do not include passwords, OTPs or full bank details.</small>
+              </label>
+              <label class="full-label">Affected account or device (optional)
+                <input id="incidentAffected" placeholder="e.g. Personal email, social media account, laptop">
+              </label>
+              <div class="form-footer">
+                <span class="muted">Saved in this browser.</span>
+                <button type="submit" class="primary-button">Analyse and submit incident →</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ANALYSIS -->
+        <section class="page" id="analysis">
+          <div class="page-intro"><span class="eyebrow">THREAT INTELLIGENCE</span><h2>Threat analysis</h2><p>Understand your incident and suggested next steps.</p></div>
+          <div id="analysisContent" class="panel empty-state">Submit an incident report to see its assessment here.</div>
+        </section>
+
+        <!-- TIMELINE -->
+        <section class="page" id="timeline">
+          <div class="page-intro"><span class="eyebrow">AUDIT & TRACKING</span><h2>Incident timeline</h2><p>A chronological record of reports and response actions.</p></div>
+          <div class="panel"><div id="timelineContent" class="timeline-list empty-state">Your incident activity will appear here.</div></div>
+        </section>
+
+        <!-- NOTES -->
+        <section class="page" id="notes">
+          <div class="page-intro"><span class="eyebrow">EVIDENCE MANAGEMENT</span><h2>Notes & evidence</h2><p>Keep useful incident notes and supporting file information.</p></div>
+          <div class="panel">
+            <label class="full-label">Incident notes<textarea id="userNotes" rows="5" placeholder="Write down important details..."></textarea></label>
+            <button class="primary-button" id="saveNotes">Save notes</button>
+            <div class="divider"></div>
+            <h3>Attach evidence</h3>
+            <p class="muted">Demo only: selecting a file does not upload it to a server. Avoid sensitive documents.</p>
+            <input type="file" id="evidenceFile" accept="image/*,.pdf,.txt,.eml">
+            <div id="fileInfo" class="file-info">No file selected.</div>
+          </div>
+        </section>
+
+        <!-- LINK CHECKER -->
+        <section class="page" id="linkchecker">
+          <div class="page-intro"><span class="eyebrow">SECURITY CENTRE</span><h2>Suspicious link checker</h2><p>Check a URL for common warning signs.</p></div>
+          <div class="panel checker-panel">
+            <div class="checker-symbol">⌕</div>
+            <h3>Inspect a suspicious URL</h3>
+            <p class="muted">Never visit a suspicious website just to test it.</p>
+            <form id="linkForm">
+              <label class="full-label">Website URL<input id="urlInput" type="text" placeholder="https://example.com" required></label>
+              <button class="primary-button" type="submit">Check URL →</button>
+            </form>
+            <div id="linkResult"></div>
+            <p class="disclaimer">Basic warning-sign checker only. A clean result does not prove a link is safe.</p>
+          </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section class="page" id="quiz">
+          <div class="page-intro"><span class="eyebrow">SECURITY AWARENESS</span><h2>Phishing awareness quiz</h2><p>Test your ability to recognise suspicious messages.</p></div>
+          <div class="panel quiz-panel">
+            <div class="quiz-top"><span id="quizProgress">QUESTION 1 OF 5</span><span id="quizScore">Score: 0</span></div>
+            <div class="quiz-progress"><div id="quizBar"></div></div>
+            <h3 id="quizQuestion"></h3>
+            <div id="quizOptions" class="quiz-options"></div>
+            <div id="quizFeedback"></div>
+            <button id="nextQuestion" class="primary-button" disabled>Next question →</button>
+          </div>
+        </section>
+
+        <!-- CONTACTS -->
+        <section class="page" id="contacts">
+          <div class="page-intro"><span class="eyebrow">SUPPORT NETWORK</span><h2>Trusted contacts</h2><p>People or teams you may contact when you need help.</p></div>
+          <div class="panel">
+            <h3>Add a trusted contact</h3>
+            <form id="contactForm" class="contact-form">
+              <label>Name<input id="contactName" required placeholder="Contact name"></label>
+              <label>Role<input id="contactRole" required placeholder="e.g. Parent, college IT team"></label>
+              <label>Contact details<input id="contactDetails" placeholder="Email or phone (optional)"></label>
+              <button class="primary-button" type="submit">Add contact</button>
+            </form>
+            <div class="divider"></div>
+            <div id="contactList" class="contact-list">No contacts added yet.</div>
+            <p class="muted">For serious incidents, consider contacting a trusted adult or your organisation's IT team.</p>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="settings">
+          <div class="page-intro"><span class="eyebrow">PERSONALISATION</span><h2>Settings</h2><p>Personalise your SHIELDLY experience.</p></div>
+          <div class="panel settings-panel">
+            <h3>Your profile</h3>
+            <label class="full-label">Preferred name<input id="profileName" placeholder="Your name"></label>
+            <label class="full-label">User category
+              <select id="profileRole"><option>Student</option><option>Individual</option><option>Employee</option><option>Organisation</option></select>
+            </label>
+            <label class="full-label">Age group
+              <select id="profileAge"><option value="under18">Below 18</option><option value="adult">18 and above</option></select>
+            </label>
+            <button id="saveProfile" class="primary-button">Save profile</button>
+            <div class="divider"></div>
+            <h3>Appearance</h3>
+            <button id="settingsTheme" class="secondary-button">Toggle dark / light theme</button>
+            <div class="divider"></div>
+            <h3>Browser data</h3>
+            <p class="muted">Your prototype data is stored locally in this browser.</p>
+            <button id="exportData" class="secondary-button">Export my demo data</button>
+            <button id="clearData" class="danger-button">Clear all demo data</button>
+          </div>
+        </section>
+
+        <footer class="footer">SHIELDLY © 2026 · Detect. Defend. Recover. Stay Shielded.<span>Demo prototype · Not a live security monitoring service</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
